@@ -24,7 +24,7 @@ targets:
 
 
   test:
-    mode: development
+    mode: production
     workspace:
       host: https://dbc-22798cef-9c55.cloud.databricks.com
     variables:

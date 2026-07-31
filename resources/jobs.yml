@@ -6,14 +6,12 @@ resources:
 
       name: retail-sales-pipeline
 
-
       tasks:
 
         - task_key: bronze_ingestion
 
           notebook_task:
             notebook_path: ../notebooks/bronze
-
 
 
         - task_key: silver_transformation
@@ -23,7 +21,6 @@ resources:
 
           notebook_task:
             notebook_path: ../notebooks/silver
-
 
 
         - task_key: gold_analytics
