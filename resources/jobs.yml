@@ -1,0 +1,38 @@
+resources:
+
+  jobs:
+
+    retail_pipeline_job:
+
+      name: retail-sales-pipeline
+
+
+      tasks:
+
+        - task_key: bronze_ingestion
+
+          notebook_task:
+            notebook_path: ../notebooks/bronze
+
+
+
+        - task_key: silver_transformation
+
+          depends_on:
+            - task_key: bronze_ingestion
+
+          notebook_task:
+            notebook_path: ../notebooks/silver
+
+
+
+        - task_key: gold_analytics
+
+          depends_on:
+            - task_key: silver_transformation
+
+          notebook_task:
+            notebook_path: ../notebooks/gold
+
+
+      max_concurrent_runs: 1

@@ -1,0 +1,43 @@
+bundle:
+  name: retail-devops-demo
+
+
+workspace:
+  host: https://dbc-22798cef-9c55.cloud.databricks.com
+
+
+variables:
+  catalog:
+    description: Target catalog
+    default: main
+
+
+targets:
+
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-22798cef-9c55.cloud.databricks.com
+    variables:
+      catalog: main
+
+
+  test:
+    mode: development
+    workspace:
+      host: https://dbc-22798cef-9c55.cloud.databricks.com
+    variables:
+      catalog: main
+
+
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-22798cef-9c55.cloud.databricks.com
+    variables:
+      catalog: main
+
+
+include:
+  - resources/*.yml
